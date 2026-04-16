@@ -1,11 +1,17 @@
 import type { ComponentType } from "react"
+import Accordions from "./components/accordion";
 
 const _routeMap = {
     root: {
-        name: 'root', children: [
-
+        name: 'root',
+        children: [
+            'accordion'
         ]
     },
+    accordion: {
+        name: '01. 아코디언',
+        Component: Accordions
+    }
 };
 
 export type RoutePath = keyof typeof _routeMap;

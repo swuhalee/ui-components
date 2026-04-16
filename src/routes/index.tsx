@@ -1,10 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import classNames from 'classnames/bind'
-import styles from '@/styles/Home.module.scss'
+import classNames from 'classnames'
+import '@/styles/Home.scss'
 
-// 이걸 통해 cx('Home')은 실제로는 Home-8bY3T처럼 해시값이 붙어서 어디서 동일한 Home 클래스를 써도 혼동이 없음
-// 그리고 css 클래스를 태그마다 넣지 않아도 이렇게 모듈 호출하면 자동 적용되는 듯
-const cx = classNames.bind(styles)
+const cx = classNames
 
 export const Route = createFileRoute('/')({ component: App })
 

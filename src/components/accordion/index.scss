@@ -1,0 +1,134 @@
+.Accordions {
+    max-width: 640px;
+    margin: 24px auto;
+    font-family: 'Segoe UI', sans-serif;
+
+    h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: #1a1a2e;
+    }
+
+    h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #6b7280;
+        margin: 24px 0 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .container {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e7eb;
+    }
+
+    .tab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        border: 0;
+        background-color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        color: #111827;
+        text-align: left;
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: #f9fafb;
+        }
+
+        // 체브론 아이콘 (순수 CSS border 방식)
+        &::after {
+            content: '';
+            display: inline-block;
+            margin-left: auto;
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid #9ca3af;
+            border-bottom: 2px solid #9ca3af;
+            transform: rotate(45deg);
+            transition: transform 0.25s ease, border-color 0.2s ease;
+        }
+    }
+
+    .description {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background-color: #f8faff;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #4b5563;
+    }
+
+    .item {
+        &:last-child {
+            .tab {
+                border-bottom: 0;
+            }
+            .description {
+                border-bottom: 0;
+            }
+        }
+
+        &.current {
+            .tab {
+                background-color: #eff6ff;
+                color: #1d4ed8;
+
+                &:hover {
+                    background-color: #dbeafe;
+                }
+
+                // 체브론 위로 회전
+                &::after {
+                    border-color: #1d4ed8;
+                    transform: rotate(-135deg);
+                }
+            }
+        }
+    }
+
+    .item2 {
+        .description {
+            display: none;
+        }
+
+        &.current {
+            .description {
+                display: block;
+            }
+        }
+    }
+
+    .item3 {
+        overflow: hidden;
+
+        .description {
+            padding: 0 20px;
+            border-bottom-width: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        &.current .description {
+            padding: 16px 20px;
+            border-bottom-width: 1px;
+            max-height: 300px;
+        }
+    }
+}
